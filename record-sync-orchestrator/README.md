@@ -49,3 +49,10 @@ Syncs records from Internal System to external API.
 9.  Per-record ordering is preserved; retries never block other records
 
 10. Processing stops after max retries or successful sync
+
+## Tradeoffs
+
+1. One way Sync-does not support full CRUD or bi-driectional sync
+2. Redis based global rate limiting, more network calls
+3. At least once processing-required idempotency and stale-update checks
+4. Availabitly over Consistency, System is Eventually Consistent
