@@ -58,6 +58,7 @@ Data Compliance for PII.
 ### Sub Problem this repo is solving 
 
 [Internal-> External System Data Sync](record-sync-orchestrator/README.md)
+Note: Right now we are mocking only a 1 external system for this exerise.
 
 ### Rough Back of the Envelope Estimation
 
