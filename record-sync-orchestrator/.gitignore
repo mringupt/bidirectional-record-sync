@@ -1,0 +1,17 @@
+# Compiled
+out/
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+
+# OS
+.DS_Store
+
