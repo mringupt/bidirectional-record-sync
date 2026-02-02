@@ -14,7 +14,8 @@ javac -d out src/main/java/syncservice/constants/*.java \
              src/main/java/syncservice/ratelimit/*.java \
              src/main/java/syncservice/api/*.java \
              src/main/java/syncservice/worker/*.java \
-             src/main/java/syncservice/*.java
+             src/main/java/syncservice/*.java \
+              src/main/java/syncservice/dataOrchestrator/*.java \
 
 
 # Run

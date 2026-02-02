@@ -3,22 +3,22 @@ package syncservice.api;
 import syncservice.constants.Constants;
 import syncservice.model.SyncEvent;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import java.util.logging.Logger;
 
-// Simulates an external CRM-style API with faliures modes
 public class ExternalApiClient {
     private static final Logger log = Logger.getLogger(ExternalApiClient.class.getName());
     
-    private final double rlProb; // rate limit probability
+    private final double rlProb; 
     private final Random rng = new Random();
     
     public int calls = 0;
     public int successes = 0;
     public int rateLimits = 0;
-    // public int errors = 0;
-
+   
     public ExternalApiClient(double rateLimitProb) {
         this.rlProb = rateLimitProb;
     }
@@ -53,9 +53,23 @@ public class ExternalApiClient {
 
         successes++;
         String extId = "ext_" + UUID.randomUUID().toString().substring(0, 8);
-        // System.out.println("API success: " + event.recordId + " -> " + extId);
+        System.out.println("Sent to System B: " + event.recordId + " v" + event.version + " -> " + extId);
         
         return extId;
+    }
+
+   private int pollCount = 0;
+    
+    public Map<String, SyncEvent> getUpdates() {
+        Map<String, SyncEvent> updates = new HashMap<>();
+        
+        pollCount++;
+        if (pollCount == 1) {
+            updates.put("ext-rec-1", new SyncEvent("ext-rec-1", 1, Map.of("name", "ExternalUser1")));
+            updates.put("ext-rec-2", new SyncEvent("ext-rec-2", 1, Map.of("name", "ExternalUser2")));
+        }
+        
+        return updates;
     }
 
     public static class ApiException extends Exception {
@@ -75,7 +89,5 @@ public class ExternalApiClient {
         public boolean isRateLimit() {
             return statusCode == 429;
         }
-        
-        // public boolean isRetryable() { return statusCode >= 500 || statusCode == 429; }
-    }
+        }
 }

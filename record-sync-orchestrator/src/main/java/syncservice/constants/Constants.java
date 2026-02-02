@@ -29,11 +29,11 @@ public class Constants {
     public static final int RATE_LIMIT_WAIT_MS = 10;
 
     // --- Service ---
-    public static final int NUM_WORKERS = 4;
+    public static final int NUM_WORKERS = 1;
     public static final int SHUTDOWN_TIMEOUT_SEC = 5;
 
     // --- Demo / Testing ---
-    public static final int NUM_EVENTS = 100;
+    public static final int NUM_EVENTS = 1;
     public static final int NUM_UNIQUE_RECORDS = 40;
     public static final double RATE_LIMIT_PROBABILITY = 0.2; 
 }
