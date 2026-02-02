@@ -1,1 +1,1 @@
-!OUTPUT FILE[output.png]
+![HLD](output.png)
